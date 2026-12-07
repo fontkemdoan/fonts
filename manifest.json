@@ -1,9 +1,9 @@
 [
-{"name": "KD Sanford", "file": "KD/KD Sanford.ttf", "img": "imgdemo/kdsanford.jpg", "group": "KD Sanford", "style": "", "tags": ["wed"]},
+{"name": "KD Sanford", "file": "KD/KD Sanford.ttf", "img": "imgdemo/kdsanford.jpg", "group": "KD Sanford", "style": "", "tags": ["hand"]},
 {"name": "KD Aimstesa", "file": "KD/KD Aimstesa.ttf", "img": "imgdemo/kdaimstesa.jpg", "group": "KD Aimstesa", "style": "", "tags": ["wed"]},
 {"name": "KD That Appeal Script", "file": "KD/KD That Appeal Script.otf", "img": "imgdemo/kdthatappeal.jpg", "group": "KD That Appeal Script", "style": "", "tags": ["wed"]},
 {"name": "KD Beyond Perfection", "file": "KD/KD Beyond Perfection.ttf", "img": "imgdemo/kdbeyondperfection.jpg", "group": "KD Beyond Perfection", "style": "", "tags": ["wed"]},
-{"name": "KD Handscript", "file": "KD/KD Handscript.txt", "img": ["imgdemo/kdhandscript2.jpg","imgdemo/kdhandscript.jpg"], "group": "KD Handscript", "style": "", "tags": ["wed", "hand"], "price": "300.000 ₫"},
+{"name": "KD Handscript", "file": "KD/KD Handscript.txt", "img": ["imgdemo/kdhandscript.jpg","imgdemo/kdhandscript2.jpg"], "group": "KD Handscript", "style": "", "tags": ["wed", "hand"], "price": "300.000 ₫"},
 {"name": "KD Kaelyna Script", "file": "KD Kaelyna Script.ttf", "free": true, "img": "imgdemo/kdkaelynascript.jpg", "group": "KD Kaelyna Script", "style": "", "tags": ["wed"]},
 {"name": "KD Kem Doan", "file": "KD/KD Kem Doan.ttf", "img": "imgdemo/kdkemdoan.jpg", "group": "KD Kem Doan", "style": ""},
 {"name": "KD Forge Sans", "file": "KD/KD Forge Sans.ttf", "img": "imgdemo/kdforgesans.jpg", "group": "KD Forge Sans", "style": ""},
