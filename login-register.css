@@ -942,3 +942,13 @@ body.login-page {
 .order-note::placeholder {
   color: var(--muted);
 }
+
+#login-popup.popup-panel {
+  padding: 15px;
+}
+#login-popup .popup-close[hidden] {
+  display: none;
+}
+.success-icon.is-error {
+  --ib-bg: var(--red);
+}
