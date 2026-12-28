@@ -1357,7 +1357,7 @@ background: linear-gradient(#333, #333) 0 0 / calc(10px + (100% - 20px) * var(--
   opacity: 1;
   transform: translateX(0);
 }
-@media (max-width: 767.98px), (min-width: 1280px) {
+@media (max-width: 767.98px) {
   .dock-tip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
