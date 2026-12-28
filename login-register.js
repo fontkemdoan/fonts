@@ -28,7 +28,10 @@ function initLoginPage() {
   const changePassExtra = $('change-pass-extra');
   const loginBtn = $('login-btn');
   const changePassBtn = $('change-pass-btn');
-  const loginError = $('login-error');
+  const loginPopup = $('login-popup');
+  const popupIcon = $('login-popup-icon');
+  const popupTitle = $('login-popup-title');
+  const popupClose = $('login-popup-close');
 
   const LABEL = {
     login: '<i class="ri-arrow-right-line"></i> Đăng nhập',
@@ -39,18 +42,42 @@ function initLoginPage() {
 
   let changePassMode = false;
   let loginErrorTimer = null;
+  let loginLoading = false;
+
+  function openLoginPopup(msg, loading) {
+    clearTimeout(loginErrorTimer);
+    loginLoading = loading;
+    popupIcon.innerHTML = loading ? SPINNER : '<i class="ri-error-warning-line"></i>';
+    popupIcon.classList.toggle('is-error', !loading);
+    popupTitle.textContent = msg;
+    popupClose.hidden = loading;
+    loginPopup.hidden = false;
+  }
+
+  function closeLoginPopup() {
+    clearTimeout(loginErrorTimer);
+    loginLoading = false;
+    loginPopup.hidden = true;
+  }
 
   function showLoginError(msg) {
-    loginError.innerHTML = '<i class="ri-error-warning-line"></i><span></span>';
-    loginError.lastChild.textContent = msg;
-    clearTimeout(loginErrorTimer);
-    loginErrorTimer = setTimeout(() => { loginError.textContent = ''; }, 2500);
+    openLoginPopup(msg, false);
+    loginErrorTimer = setTimeout(closeLoginPopup, 2500);
+  }
+
+  function showLoginSuccess(msg) {
+    showLoginError(msg);
+    popupIcon.innerHTML = '<i class="ri-check-line"></i>';
+    popupIcon.classList.remove('is-error');
   }
 
   function showLoginLoading(msg) {
-    clearTimeout(loginErrorTimer);
-    loginError.innerHTML = SPINNER + ' ' + msg;
+    openLoginPopup(msg, true);
   }
+
+  popupClose.addEventListener('click', closeLoginPopup);
+  loginPopup.addEventListener('click', (e) => { if (e.target === loginPopup && !loginLoading) closeLoginPopup(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loginLoading) closeLoginPopup(); });
 
   function onLoginSuccess(token, profile) {
     setToken(token);
@@ -59,9 +86,9 @@ function initLoginPage() {
   }
 
   async function doLogin() {
+    if (loginLoading) return;
     const email = loginEmail.value.trim().toLowerCase();
     const password = loginPassword.value;
-    loginError.textContent = '';
 
     if (!email || !password) {
       showLoginError('Vui lòng nhập email và mật khẩu');
@@ -70,6 +97,7 @@ function initLoginPage() {
 
     loginBtn.disabled = true;
     loginBtn.innerHTML = SPINNER + ' Đang đăng nhập...';
+    showLoginLoading('Đang đăng nhập...');
 
     try {
       const data = await postJson('/api/login', { email, password, mode: 'login' });
@@ -117,7 +145,7 @@ function initLoginPage() {
     try {
       const data = await postJson('/api/change-password', { email, oldPassword, newPassword });
       if (data.ok) {
-        showLoginError('Đổi mật khẩu thành công');
+        showLoginSuccess('Đổi mật khẩu thành công');
         exitChangePassMode();
       } else if (data.error === 'wrong_password') {
         showLoginError('Mật khẩu hiện tại không đúng');
